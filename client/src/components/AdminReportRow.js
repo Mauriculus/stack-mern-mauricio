@@ -10,8 +10,10 @@ export default function AdminReportRow({ report }) {
     <div className="sd-admin-report">
       <div className="sd-admin-report__header">
         <span className="sd-admin-report__reason">{report.reason}</span>
-        <span className="sd-admin-report__type">{report.type}</span>
-        <span className="sd-admin-report__date">{formatarData(report.createdAt)}</span>
+        <div className="sd-admin-report__meta">
+          <span className="sd-admin-report__type">{report.type}</span>
+          <span className="sd-admin-report__date">{formatarData(report.createdAt)}</span>
+        </div>
       </div>
 
       {report.class ? (
@@ -24,7 +26,7 @@ export default function AdminReportRow({ report }) {
         </span>
       )}
 
-      {report.text && <p className="sd-admin-report__text">{report.text}</p>}
+      {report.text && <p className="sd-admin-report__text">Motivo: {report.text}</p>}
     </div>
   );
 }
