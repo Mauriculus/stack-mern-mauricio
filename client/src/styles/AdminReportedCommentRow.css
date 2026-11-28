@@ -66,3 +66,12 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
+
+.sd-admin-report__reason-text {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #000000;
+  margin: 0.3rem 0 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

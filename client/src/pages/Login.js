@@ -40,11 +40,6 @@ export default function Login({ onLogin }) {
     }
   };
 
-  const handleGoogleLogin = () => {
-    // TODO: apontar para a rota de OAuth do backend quando ela existir
-    setMensagem('Login com Google ainda não está disponível.');
-  };
-
   return (
     <div className="sd-login">
       {/* Painel de marca — ilustração do "circuito doméstico" que já aparece no protótipo */}

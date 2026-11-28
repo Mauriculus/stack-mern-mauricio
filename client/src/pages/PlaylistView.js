@@ -102,7 +102,11 @@ export default function PlaylistView() {
         return;
       }
       setMinhaAvaliacao(nota);
-      buscarPlaylist();
+      setPlaylist((atual) => ({
+        ...atual,
+        ratingAverage: data.ratingAverage ?? atual.ratingAverage,
+        ratingCount: data.ratingCount ?? atual.ratingCount,
+      }));
     } catch (error) {
       setMensagemAvaliacao('Erro ao conectar com o servidor');
     } finally {

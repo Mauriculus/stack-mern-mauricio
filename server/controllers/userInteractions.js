@@ -266,6 +266,7 @@ const respondComment = async (req, res) => {
 }
 
 const deleteComment = async (req, res) => {
+  const userType = req.userType
   const userId = req.userId;
   const { commentId } = req.params;
 
@@ -282,7 +283,7 @@ const deleteComment = async (req, res) => {
       return res.status(404).json({ mensagem: 'Comentário não encontrado' });
     }
 
-    if (comment.author.toString() !== userId) {
+    if (comment.author.toString() !== userId && userType !== 'admin') {
       return res.status(403).json({ mensagem: 'Você não pode excluir esse comentário' });
     }
 
@@ -300,6 +301,7 @@ const deleteComment = async (req, res) => {
 
 
 const deleteResponse = async (req, res) => {
+  const userType = req.userType;
   const userId = req.userId;
   const { responseId } = req.params;
 
@@ -316,7 +318,7 @@ const deleteResponse = async (req, res) => {
       return res.status(404).json({ mensagem: 'Resposta não encontrada' });
     }
 
-    if (response.author.toString() !== userId) {
+    if (response.author.toString() !== userId && userType !== 'admin') {
       return res.status(403).json({ mensagem: 'Você não pode excluir essa resposta' });
     }
 

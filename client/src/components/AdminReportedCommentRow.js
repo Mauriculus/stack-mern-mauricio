@@ -38,6 +38,10 @@ export default function AdminReportedCommentRow({ report, onExcluir }) {
         </span>
       )}
 
+      {report.text && (
+        <p className="sd-admin-report__reason-text">Motivo: {report.text}</p>
+      )}
+
       {item ? (
         <p className="sd-admin-report__text">
           {ehResposta ? 'Resposta' : 'Comentário'} de {item.authorUsername}: "{item.content}"
@@ -47,8 +51,6 @@ export default function AdminReportedCommentRow({ report, onExcluir }) {
           {ehResposta ? 'Resposta' : 'Comentário'} já removido(a)
         </p>
       )}
-
-      {report.text && <p className="sd-admin-report__text">{report.text}</p>}
 
       {item && (
         <div className="sd-admin-report__footer">

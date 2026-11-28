@@ -535,7 +535,11 @@ const ratePlaylist = async (req, res) => {
             const oldRate = Number(alreadyRated.rate);
 
             if (oldRate === rate) {
-                return res.status(200).json({ mensagem: "A nota foi mantida a mesma" });
+                return res.status(200).json({
+                    mensagem: "A nota foi mantida a mesma",
+                    ratingAverage: ratedPlaylist.ratingAverage,
+                    ratingCount: ratedPlaylist.ratingCount,
+                });
             }
 
             const newSum = currentSum - oldRate + rate;
@@ -552,7 +556,11 @@ const ratePlaylist = async (req, res) => {
             await ratedPlaylist.save();
             await user.save();
 
-            return res.status(200).json({ mensagem: `Sua avaliação foi alterada de ${oldRate} para ${rate}` });
+            return res.status(200).json({
+                mensagem: `Sua avaliação foi alterada de ${oldRate} para ${rate}`,
+                ratingAverage: ratedPlaylist.ratingAverage,
+                ratingCount: ratedPlaylist.ratingCount,
+            });
         }
 
         const newCount = currentCount + 1;
@@ -573,7 +581,11 @@ const ratePlaylist = async (req, res) => {
         await user.save();
         await ratedPlaylist.save();
 
-        return res.status(200).json({ mensagem: "Playlist avaliada com sucesso" });
+        return res.status(200).json({
+            mensagem: "Playlist avaliada com sucesso",
+            ratingAverage: ratedPlaylist.ratingAverage,
+            ratingCount: ratedPlaylist.ratingCount,
+        });
 
     } catch (err) {
         console.error(err);
